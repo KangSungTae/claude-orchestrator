@@ -1,0 +1,21 @@
+# 화이트리스트 방식: 오케스트레이터 핵심만 저장소에 포함
+# (소설·블로그·이력서·게임 등 하위 프로젝트와 실행 산출물은 제외)
+/*
+!/.gitignore
+!/README.md
+!/orchestrator.py
+!/requirements.txt
+!/CLAUDE.md
+!/TODO.md
+!/prompts/
+!/plans/
+/plans/*
+!/plans/_template.md
+!/.claude/
+/.claude/*
+!/.claude/settings.json
+!/.claude/hooks/
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/orca-pipeline/
+__pycache__/
