@@ -1,8 +1,26 @@
-# Claude Orchestrator
+<div align="center">
 
-**도메인에 상관없이 기획안 하나로 기획 → 설계 → UI → 개발 ⇄ 테스트까지 돌리는 멀티에이전트 개발 파이프라인.**
-LangGraph로 역할 간 흐름을 제어하고, 각 역할은 Claude Code CLI(`claude -p`)가 수행합니다.
-기술 스택·DB·인프라·전략·마케팅처럼 사람이 정해야 하는 결정은 **HITL 게이트**에서 멈추고 CEO/CTO의 승인을 받습니다.
+# 🧭 Claude Orchestrator
+
+**기획안 한 장을 넣으면, AI 팀이 기획 → 설계 → UI → 개발 ⇄ 테스트까지 진행합니다.**
+**단, 사람이 정해야 할 순간에는 반드시 멈춥니다.**
+
+![Python](https://img.shields.io/badge/Python%203.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude%20Code%20CLI-D97757?style=flat-square&logo=anthropic&logoColor=white)
+![HITL](https://img.shields.io/badge/Human--in--the--Loop-gates-blueviolet?style=flat-square)
+
+</div>
+
+---
+
+## 왜 만들었나
+
+11년 동안 SI 현장에서 PM으로 일하며 본 실패는 대부분 **"누가, 언제 결정했어야 했는가"** 의 문제였습니다.
+AI 에이전트에게 개발을 맡길 때도 똑같은 질문이 남습니다. 그래서 이 파이프라인은 **자동화할 일과 사람이 결정할 일의 경계**를 코드로 정의하는 데서 출발했습니다.
+
+- 기획·설계·구현·테스트·수정 반복은 **자율**로 진행합니다.
+- 기술 스택, DB 반영, 인프라, 전략, 마케팅은 **반드시 멈추고** 결정 패킷을 올립니다.
 
 ## 흐름
 
@@ -58,3 +76,10 @@ python -m venv .venv
 | `.claude/` | 세션 재개 훅, Orca 워커 버전 파이프라인 스킬 |
 
 산출물은 `docs/01_requirements.md` ~ `docs/05_qa_report.md`, 호출 로그는 `.orchestrator_logs/`에 남습니다.
+
+## 만들면서 알게 된 것
+
+- **에이전트에게 자율을 줄수록, 중요한 건 '멈출 지점'의 설계입니다.** 게이트가 명확하니 오히려 맡길 수 있는 범위가 넓어졌습니다.
+- **역할은 권한으로 나눠야 지켜집니다.** 지시문으로 "테스터는 코드를 고치지 마라"고 쓰는 것보다, 테스터에게서 수정 도구를 빼는 쪽이 확실했습니다.
+- **에이전트 사이의 약속은 문서 형식입니다.** `DOMAIN:`, `[DECISION REQUIRED]`, `VERDICT: PASS|FAIL` 같은 작은 계약이 역할 간 핸드오프를 안정시켰습니다.
+- **승인은 책상 앞에서만 일어나지 않습니다.** 원격 게이트를 붙이자 이동 중에도 휴대폰으로 결정할 수 있게 됐습니다.
